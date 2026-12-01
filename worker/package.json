@@ -12,6 +12,6 @@
     "secret:put": "wrangler secret put"
   },
   "devDependencies": {
-    "wrangler": "4.158.0"
+    "wrangler": "4.169.0"
   }
 }
