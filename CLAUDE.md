@@ -818,7 +818,7 @@ Seven rules that are easy to break by accident:
   season on its own closing night, in the league's own timezone. A smoke check
   pins both boundaries at 19:30 Central by setting `process.env.TZ`.
 - **Registration is a 24-hour window, not the month before the season.** It
-  closes 24 hours after it opens or as soon as 56 players sign up, whichever
+  closes 24 hours after it opens or as soon as 64 players sign up, whichever
   comes first, so `data-registration` names the one date a window opens, and that
   is the only day a row reads open. `statusOf` reads `today === registration` for
   open and `today > registration` for **Full**, and treating it as `today >= registration` is the bug that was

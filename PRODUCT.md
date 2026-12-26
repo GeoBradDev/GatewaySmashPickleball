@@ -31,7 +31,7 @@ Success means two things:
   current and trustworthy to someone who has never met the organizers.
 
 Filling the roster is not something the site has to drive. Registration opens for 24
-hours or until 56 players sign up, and it usually fills on its own.
+hours or until 64 players sign up, and it usually fills on its own.
 
 ## Positioning
 
@@ -47,7 +47,7 @@ never cancels a night, and the Elo-rated ladder keeps pods close in level.
   Bridgeton, MO 63044). Three doubles matches in a pod of four, then an hour on two
   social courts.
 - Registration opens at 8:00 AM Central on each season's date, on Global Pickleball
-  Network, for 24 hours or until 56 players sign up.
+  Network, for 24 hours or until 64 players sign up.
 - Scores and ratings go to the Gateway Smash club page on Global Pickleball Network.
 - Announcements and conversation happen in a WhatsApp group, reached through the
   Turnstile-gated `/join` Worker. The invite URL is never published.
@@ -82,7 +82,7 @@ never cancels a night, and the Elo-rated ladder keeps pods close in level.
 ## Evidence on Hand
 
 - The written copy across the site, the schedule, and the League Info facts.
-- Roster size: 56 players per season.
+- Roster size: 64 players per season.
 - Unlisted, first-name-only season reports at `/summer2026/` and `/fall2026/`. They
   are shared by URL and must not be linked or indexed.
 
