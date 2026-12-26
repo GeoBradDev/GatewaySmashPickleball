@@ -65,6 +65,7 @@ red for that reason teaches people to ignore red. It runs weekly instead, via
 - `index.html` - The main homepage and schedule
 - `faq/` - The FAQ page, served at `/faq/`
 - `subs/` - Substitute player page, served at `/subs/`
+- `members/` - League member guide, served at `/members/`, linked from the footer, League Info and the FAQ
 - `code-of-conduct/` - Conduct policy, served at `/code-of-conduct/`, linked from the footer
 - `404.html` - Error page
 - `css/` - Stylesheets. Enters the build via an import in `js/app.js`

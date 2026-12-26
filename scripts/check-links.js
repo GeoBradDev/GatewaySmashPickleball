@@ -21,13 +21,14 @@ import path from 'node:path';
 // read as three because the new canonical URL took its place.
 const rootDir = path.resolve(import.meta.dirname, '..');
 const distDir = path.join(rootDir, 'dist');
-// code-of-conduct/index.html carries no third-party links today, so it does not
-// move the count below. It is listed so that one added later is checked without
-// anyone having to remember this file exists.
+// members/index.html and code-of-conduct/index.html carry no third-party links
+// today, so they do not move the count below. They are listed so that one added
+// later is checked without anyone having to remember this file exists.
 const PAGES = [
   'index.html',
   'faq/index.html',
   'subs/index.html',
+  'members/index.html',
   'code-of-conduct/index.html',
   'summer2026/index.html',
   'fall2026/index.html',

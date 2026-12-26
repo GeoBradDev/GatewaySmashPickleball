@@ -4488,7 +4488,7 @@ check('no built file carries a WhatsApp invite URL', function () {
 // Every link to the group goes through the gate. Counted against the pages
 // that state it, so a /join link that silently vanished fails by name.
 check('every page that links the WhatsApp group links it through /join', function () {
-  const missing = ['index.html', 'faq/index.html', 'subs/index.html'].filter(function (rel) {
+  const missing = ['index.html', 'faq/index.html', 'subs/index.html', 'members/index.html'].filter(function (rel) {
     return !/<a href="\/join" (?:class="[^"]*" )?rel="nofollow">/.test(
       fs.readFileSync(path.join(distDir, rel), 'utf8')
     );
@@ -4550,6 +4550,27 @@ check('the code of conduct reports to the address the homepage publishes', funct
   // inbox, so the page must not promise a confidentiality it cannot keep.
   if (/\bconfidential/i.test(conductHtml.replace(/<[^>]+>/g, ' '))) {
     throw new Error('the code of conduct promises confidentiality on a shared inbox');
+  }
+});
+
+// The member guide is out of the nav, so these links are the only way to it. The
+// footer is stripped for the prose half for the reason given above.
+check('the member guide is linked from the footer, League Info and the FAQ', function () {
+  const problems = [];
+  const guide = 'href="/members/"';
+  CONTENT_PAGES.forEach(function (page) {
+    const footer = pageHtml(page).match(/<footer[\s\S]*?<\/footer>/);
+    if (!footer || !footer[0].includes(guide)) {
+      problems.push(page.file + ' has no footer link to the member guide');
+    }
+  });
+  [['index.html', indexHtml], ['faq/index.html', faqHtml]].forEach(function ([file, html]) {
+    if (!visiblePage(html).replace(/<footer[\s\S]*?<\/footer>/, '').includes(guide)) {
+      problems.push(file + ' does not link to the member guide outside the shared footer');
+    }
+  });
+  if (problems.length > 0) {
+    throw new Error(problems.join('; '));
   }
 });
 

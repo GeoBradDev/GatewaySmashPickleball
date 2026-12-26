@@ -7,6 +7,7 @@ This file provides architectural context for AI assistants working on this codeb
 - `index.html` - The main homepage containing the copy, schedule, and layout.
 - `faq/index.html` - The FAQ, served at `/faq/`. A directory rather than `faq.html` so the clean URL works on any static host without a rewrite rule.
 - `subs/index.html` - Substitute player page, served at `/subs/`.
+- `members/index.html` - League member guide, served at `/members/`. Linked from the footer, League Info and the FAQ rather than the nav.
 - `code-of-conduct/index.html` - Conduct policy, served at `/code-of-conduct/`. Linked from the footer rather than the nav.
 - `404.html` - Error page for broken links.
 - `css/style.css` - Custom styles and layout rules.
@@ -19,7 +20,7 @@ This file provides architectural context for AI assistants working on this codeb
 - `DESIGN.md`, `.impeccable/` - The visual design system (tokens, components, rules) as documented from `css/style.css`, with `.impeccable/design.json` as its sidecar and `.impeccable/config.json` holding the design-hook setting. Derived from the code: when the stylesheet's tokens change, re-run `/impeccable document`.
 - `LICENSE.txt` - Project license.
 - `WORKLOG.md` - Per-issue history from #3 through #61, closed as of #76. Not a running record, and nothing asks anyone to add to it. See "The worklog is closed" below for where the history after #61 lives.
-- `vite.config.js` - Build configuration. Declares `index.html`, `faq/index.html`, `subs/index.html`, `code-of-conduct/index.html` and `404.html` as entry points. A new page needs an entry here, a line in `public/sitemap.xml`, an entry in the `PAGES` array in `scripts/check-links.js`, and a link from somewhere: the nav in `partials/header.html` for a page people navigate to, the footer for one they do not. It does **not** need adding to the html-validate command or to the per-page smoke checks; both walk `dist/`.
+- `vite.config.js` - Build configuration. Declares `index.html`, `faq/index.html`, `subs/index.html`, `members/index.html`, `code-of-conduct/index.html` and `404.html` as entry points. A new page needs an entry here, a line in `public/sitemap.xml`, an entry in the `PAGES` array in `scripts/check-links.js`, and a link from somewhere: the nav in `partials/header.html` for a page people navigate to, the footer for one they do not. It does **not** need adding to the html-validate command or to the per-page smoke checks; both walk `dist/`.
 - `scripts/smoke-build.js` - Dependency-free assertions against `dist/` after a build. Run via `npm run smoke`.
 - `scripts/check-links.js` - Dependency-free outbound link check. Not part of `npm test`; see below.
 - `eslint.config.js`, `.htmlvalidate.json` - Lint configuration. Run via `npm run lint`.
@@ -558,6 +559,13 @@ because the first cannot see the difference:
   "confidential". More than one organizer reads that inbox, so promising
   confidentiality would be a promise the league cannot keep. Change who reads the
   inbox and that check is what has to be revisited.
+
+The member guide at `/members/` holds what a rostered player needs week to week:
+required WhatsApp and real names, mandatory DUPR reporting, the Friday noon lock and
+league night. It names no season, so it does not need editing each one. It is out of
+the nav on purpose, which is why a smoke check requires its footer link on every page
+and a prose link from the homepage and the FAQ. Attendance rules also appear in short
+form in the FAQ and on the subs page, and nothing checks that the three agree.
 
 ### Season reports are unlisted on purpose
 
@@ -1437,13 +1445,13 @@ node -e "const m=require('fs').readFileSync('dist/404.html','utf8').match(/<styl
 ## Integrations & Contact
 
 - **Community Chat:** WhatsApp. Every link to the group points at `/join`
-  (`index.html`, `faq/index.html` twice, `subs/index.html` twice), never at the
+  (`index.html`, `faq/index.html`, `subs/index.html`, `members/index.html`), never at the
   invite itself. `/join` is not a page in this site: the `join-gate` Cloudflare
   Worker in `worker/` owns that route, shows a Turnstile challenge, and
   302-redirects to the invite, which exists only as the Worker secret
   `INVITE_URL`. **The invite URL must never appear in this repo or in `dist/`**,
   and two smoke checks enforce it: no built file may contain `chat.whatsapp.com`
-  or `wa.me/`, and each of those three pages must carry a `/join` link. The
+  or `wa.me/`, and each of those four pages must carry a `/join` link. The
   links have no `target="_blank"` so the challenge opens in the same tab, and
   `robots.txt` disallows `/join`. Nothing in the site may claim `/join`: no
   `join` file or directory, and no Render redirect or rewrite rule for it.

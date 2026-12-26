@@ -1239,6 +1239,10 @@ footer p {
   text-underline-offset: 3px;
 }
 
+.footer-links a + a {
+  margin-left: 1.25rem;
+}
+
 /* ============================================================
    Responsive — Tablet (max-width: 900px)
    ============================================================ */
