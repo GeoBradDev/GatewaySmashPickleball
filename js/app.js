@@ -500,6 +500,33 @@ import '../css/style.css';
     }
   }
 
+  // Google Calendar takes an event as a link. The hour repeats REGISTRATION_TIME
+  // in the form that link needs, and ctz makes it Central for every visitor. A
+  // smoke check holds it, the sentence and the .ics files to one time.
+  function googleCalendarLink(next, registerUrl) {
+    var day = new Date(next.opens).toISOString().slice(0, 10).replace(/-/g, '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Gateway Smash ' + next.name + ' registration opens') +
+      '&dates=' + day + 'T080000/' + day + 'T083000&ctz=America/Chicago' +
+      '&details=' + encodeURIComponent('Register here: ' + registerUrl +
+        '\nHave your free Global Pickleball Network and DUPR accounts linked before the day.');
+  }
+
+  // Only ahead of the day: once it arrives the button is the action. The .ics
+  // files are built from these same rows by scripts/registration-calendar.js.
+  var nextCalendar = document.getElementById('next-calendar');
+  var nextIcs = document.getElementById('next-ics');
+  var nextGcal = document.getElementById('next-gcal');
+  if (nextRegistration && !nextRegistration.isOpen && nextJoin && nextCalendar && nextIcs && nextGcal) {
+    nextIcs.setAttribute('href', '/calendar/registration-' +
+      new Date(nextRegistration.opens).toISOString().slice(0, 10) + '.ics');
+    nextGcal.setAttribute('href', googleCalendarLink(nextRegistration, nextJoin.getAttribute('href')));
+    // Set here with the href, because both are invalid on a link without one.
+    nextGcal.setAttribute('target', '_blank');
+    nextGcal.setAttribute('rel', 'noopener noreferrer');
+    nextCalendar.hidden = false;
+  }
+
   // Shown only when the visitor cannot register today: a season is on court
   // and the next one's window has not opened. That, and not "a season is
   // running", is the rule. With registration open the join button is the

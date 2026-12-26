@@ -2474,6 +2474,11 @@ function statusesOn(when, opts) {
   nextNote.hidden = true;
   const nextJoin = createElementStub();
   nextJoin.textContent = 'Join the League';
+  nextJoin.setAttribute('href', 'https://register.example/');
+  const nextCalendar = createElementStub();
+  nextCalendar.hidden = true;
+  const nextIcs = createElementStub();
+  const nextGcal = createElementStub();
 
   const page = {
     'season-callout': callout,
@@ -2484,6 +2489,9 @@ function statusesOn(when, opts) {
     'next-heading': nextHeading,
     'next-note': nextNote,
     'next-join': nextJoin,
+    'next-calendar': nextCalendar,
+    'next-ics': nextIcs,
+    'next-gcal': nextGcal,
   };
   omit.forEach(function (id) {
     delete page[id];
@@ -2519,6 +2527,9 @@ function statusesOn(when, opts) {
     nextNoteClass: nextNote.className,
     nextJoin: nextJoin.textContent.trim(),
     nextJoinDescribedBy: nextJoin.getAttribute('aria-describedby'),
+    calendar: nextCalendar.hidden
+      ? null
+      : { ics: nextIcs.getAttribute('href'), google: nextGcal.getAttribute('href') },
   };
 }
 
@@ -3911,6 +3922,81 @@ check('the closing band names the same next step as the hero', function () {
       throw new Error('on ' + day + ' the band button is not described by its note');
     }
   });
+});
+
+// Ahead of the day only, and for the soonest season. Both links are read whole:
+// a wrong date here is an alarm that rings after the season has filled.
+check('the calendar links point at the next registration day until it arrives', function () {
+  const { calendar } = statusesOn('2026-11-15');
+  if (!calendar || calendar.ics !== '/calendar/registration-2026-12-11.ics') {
+    throw new Error('the calendar file link before Winter registration: ' + JSON.stringify(calendar));
+  }
+  const google = new URL(calendar.google);
+  const expected = {
+    action: 'TEMPLATE',
+    text: 'Gateway Smash Winter 2027 registration opens',
+    dates: '20261211T080000/20261211T083000',
+    ctz: 'America/Chicago',
+  };
+  Object.entries(expected).forEach(function ([key, value]) {
+    if (google.searchParams.get(key) !== value) {
+      throw new Error('the Google link has ' + key + '=' + google.searchParams.get(key) + ', expected ' + value);
+    }
+  });
+  if (!google.searchParams.get('details').includes('https://register.example/')) {
+    throw new Error('the Google event does not carry the register link');
+  }
+  // Registration day, then every season finished.
+  ['2026-12-11', '2027-06-01'].forEach(function (day) {
+    if (statusesOn(day).calendar) {
+      throw new Error('the calendar links show on ' + day);
+    }
+  });
+});
+
+// The files the link above opens. The start is formatted back into Central and
+// compared with the sentence the bundle publishes, so moving the hour in one
+// place, or getting daylight saving wrong on one row, goes red.
+check('every season has a calendar file that rings when registration opens', function () {
+  const time = statusesOn('2026-11-15').nextNote.match(/ at (.+) Central\.$/)[1];
+  const problems = [];
+  const rows = scheduleRows();
+  rows.forEach(function (row) {
+    const file = 'calendar/registration-' + row.registration + '.ics';
+    const full = path.join(distDir, file);
+    if (!fs.existsSync(full)) {
+      problems.push('dist/' + file + ' is missing');
+      return;
+    }
+    const raw = fs.readFileSync(full, 'utf8');
+    if (raw.split('\r\n').some((line) => line.length > 75 || line.includes('\n'))) {
+      problems.push(file + ' has an overlong line or a bare newline');
+    }
+    const ics = raw.replace(/\r\n /g, '');
+    const start = ics.match(/^DTSTART:(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z\r$/m);
+    const shown = start && new Date(Date.UTC(start[1], start[2] - 1, start[3], start[4], start[5]))
+      .toLocaleString('sv-SE', { timeZone: 'America/Chicago' });
+    const clock = time.match(/^(\d+):(\d\d) AM$/);
+    const wanted = row.registration + ' ' + clock[1].padStart(2, '0') + ':' + clock[2] + ':00';
+    if (shown !== wanted) {
+      problems.push(file + ' starts at ' + shown + ' Central, expected ' + wanted);
+    }
+    if (!/BEGIN:VALARM[^]*\r\nTRIGGER:PT0S\r\n[^]*END:VALARM/.test(ics)) {
+      problems.push(file + ' has no alarm at the start time');
+    }
+    if (!ics.includes('SUMMARY:Gateway Smash ' + row.season + ' registration opens\r\n')) {
+      problems.push(file + ' does not name ' + row.season);
+    }
+  });
+  const shipped = indexHtml.match(/<p\b[^>]*\bid=["']next-calendar["'][^>]*>[^]*?<\/p>/);
+  if (!shipped || !/^<p\b[^>]*\bhidden\b/.test(shipped[0])) {
+    problems.push('p#next-calendar is missing or ships without hidden, so it shows links to nowhere');
+  } else if (!shipped[0].includes('alarm at ' + time + ' Central')) {
+    problems.push('p#next-calendar does not promise the alarm at ' + time + ' Central');
+  }
+  if (problems.length > 0) {
+    throw new Error(problems.join('; '));
+  }
 });
 
 // The dead end #51 was filed about: a season is being played, the next one

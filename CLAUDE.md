@@ -22,6 +22,7 @@ This file provides architectural context for AI assistants working on this codeb
 - `WORKLOG.md` - Per-issue history from #3 through #61, closed as of #76. Not a running record, and nothing asks anyone to add to it. See "The worklog is closed" below for where the history after #61 lives.
 - `vite.config.js` - Build configuration. Declares `index.html`, `faq/index.html`, `subs/index.html`, `members/index.html`, `code-of-conduct/index.html` and `404.html` as entry points. A new page needs an entry here, a line in `public/sitemap.xml`, an entry in the `PAGES` array in `scripts/check-links.js`, and a link from somewhere: the nav in `partials/header.html` for a page people navigate to, the footer for one they do not. It does **not** need adding to the html-validate command or to the per-page smoke checks; both walk `dist/`.
 - `scripts/smoke-build.js` - Dependency-free assertions against `dist/` after a build. Run via `npm run smoke`.
+- `scripts/registration-calendar.js` - Builds `dist/calendar/registration-<date>.ics`, one per schedule row, called from a plugin in `vite.config.js`. See "The calendar links" below.
 - `scripts/check-links.js` - Dependency-free outbound link check. Not part of `npm test`; see below.
 - `eslint.config.js`, `.htmlvalidate.json` - Lint configuration. Run via `npm run lint`.
 - `.github/workflows/ci.yml` - CI check. Runs `npm ci` and `npm test` on pull requests to `main` and on pushes to `main`. It does not deploy.
@@ -745,6 +746,16 @@ is `registrationSentence` without the season name, and the button takes
 different things. With nothing left to join it keeps its shipped copy. A smoke
 check pins it against the hero in four states, and another pins its static
 markup and that its button links where the hero's does.
+
+**The calendar links** (`#next-calendar`) sit in the closing band and show only ahead
+of the next registration day. The bundle points one at that day's `.ics` file, built
+from the same schedule rows, and builds the other as a Google Calendar link. The file
+carries an alarm at the opening time. Google offers no way to set one from a link, so
+the copy says the player sets it. The hour is written in `REGISTRATION_TIME`, the
+Google link, `scripts/registration-calendar.js` and the static copy, and two smoke
+checks hold them together. The `.ics` link has no `download` attribute on purpose: an
+iPhone then opens it as an event. An event already saved does not follow a date changed
+here later. `npm run dev` does not serve the files.
 
 This is **progressive enhancement**, and it has to stay that way. `index.html`
 ships the CTA as "Join the League", the note as an empty `hidden` paragraph, and

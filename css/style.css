@@ -1158,6 +1158,14 @@ nav {
   text-wrap: balance;
 }
 
+.next-step-calendar {
+  max-width: 34em;
+  margin: -1rem auto 2rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
 /* Registration day, as on .hero-note--open and the table's open status. */
 .next-step-note--open {
   color: var(--amber-dark);

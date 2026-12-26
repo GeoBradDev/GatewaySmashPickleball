@@ -293,6 +293,14 @@
     <div class="container next-step-inner">
       <h2 id="next-heading">Join the next season</h2>
       <p class="next-step-note" id="next-note" hidden></p>
+      <!-- js/app.js points both links at the next registration day and reveals
+           this until that day arrives. Google gives a link no way to set an
+           alert, so the copy says who sets it. No download attribute: without
+           it an iPhone opens the file as an event instead of saving it. -->
+      <p class="next-step-calendar" id="next-calendar" hidden>Add a reminder:
+        <a id="next-ics">Apple or Outlook calendar</a>, with an alarm at 8:00 AM Central, or
+        <a id="next-gcal">Google Calendar</a>, where you set the alert
+        yourself.</p>
       <div class="next-step-actions">
         <a href="https://www.globalpickleball.network/network/register/5110-gateway-smash"
            class="btn btn--primary"

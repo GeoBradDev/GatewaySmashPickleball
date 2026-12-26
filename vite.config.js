@@ -1,6 +1,21 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import handlebars from 'vite-plugin-handlebars';
+import { registrationCalendars } from './scripts/registration-calendar.js';
+
+// Emits dist/calendar/*.ics from the schedule rows. Build only: `npm run dev`
+// does not serve them, so check those links with a build and `vite preview`.
+function calendarFiles() {
+  return {
+    name: 'registration-calendars',
+    apply: 'build',
+    generateBundle() {
+      const html = readFileSync(resolve(import.meta.dirname, 'index.html'), 'utf8');
+      registrationCalendars(html).forEach((file) => this.emitFile({ type: 'asset', ...file }));
+    },
+  };
+}
 
 // How assets reach dist/, since none of it is obvious from index.html alone:
 //
@@ -26,6 +41,7 @@ export default defineConfig({
     handlebars({
       partialDirectory: resolve(import.meta.dirname, 'partials'),
     }),
+    calendarFiles(),
   ],
   build: {
     rollupOptions: {
