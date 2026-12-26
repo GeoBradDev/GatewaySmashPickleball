@@ -39,12 +39,12 @@ hours or until 64 players sign up, and it usually fills on its own.
 the high fees, inconsistent play and disorganized management of the city's corporate
 leagues. It is volunteer-run, every dollar goes to court rental, and running on free
 tools keeps the fee at $70 for an eight-week season. Play is indoors, so the weather
-never cancels a night, and the Elo-rated ladder keeps pods close in level.
+never cancels a night, and the Elo-rated ladder keeps pools close in level.
 
 ## Operating Context
 
 - League night: Sunday, 6:00 to 8:00 PM, at Arch Pickleball (11333 Blake Drive,
-  Bridgeton, MO 63044). Three doubles matches in a pod of four, then an hour on two
+  Bridgeton, MO 63044). Three doubles matches in a pool of four, then an hour on two
   social courts.
 - Registration opens at 8:00 AM Central on each season's date, on Global Pickleball
   Network, for 24 hours or until 64 players sign up.
@@ -65,7 +65,7 @@ never cancels a night, and the Elo-rated ladder keeps pods close in level.
   mobile nav.
 - `scripts/smoke-build.js` enforces factual agreement across the site (price, venue,
   court time, registration time, the pitch line). See CLAUDE.md before changing copy.
-- Terminology: season, pod, ladder, sub, bye, league night, social courts.
+- Terminology: season, pool, ladder, sub, bye, league night, social courts.
 
 ## Brand Commitments
 
